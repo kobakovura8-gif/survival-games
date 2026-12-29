@@ -12,6 +12,7 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
     return res.end(JSON.stringify({ online: players.size }));
   }
+  if (!fs.existsSync(game)) return res.end('{"ok":true}');
   res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
   fs.createReadStream(game).pipe(res);
 });
@@ -74,3 +75,4 @@ setInterval(() => players.forEach(p => {
 }), 15000);
 
 server.listen(process.env.PORT || 8080, () => console.log('Сервер запущен'));
+
