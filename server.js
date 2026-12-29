@@ -52,10 +52,6 @@ new WebSocketServer({ server, maxPayload: 1024 }).on('connection', ws => {
       if (v.hp > 0) return;
       me.k++;
       all({ type: 'kill', killer: id, victim: m.to, k: me.k });
-      if (me.k >= 20) {
-        all({ type: 'win', name: me.name });
-        players.forEach(p => (p.k = 0));
-      }
     } else if (m.type === 'spawn') {
       me.hp = 100; me.meds = 5;
       send(me, { type: 'hp', hp: 100 });
